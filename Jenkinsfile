@@ -1,51 +1,15 @@
-pipeline {
-    agent any
-    tools {
-        // Użyj wersji JDK o nazwie "Java 21" skonfigurowanej w Jenkins
-        jdk 'Java'
-    }
+//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
+// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+public class Main {
+    public static void main(String[] args) {
+        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
+        // to see how IntelliJ IDEA suggests fixing it.
+        System.out.printf("Hello and welcome!");
 
-    environment {
-        // Definiowanie JAVA_HOME może być opcjonalne, zależnie od konfiguracji Jenkinsa
-        JAVA_HOME = tool 'Java'
-    }
-    stages {
-        stage('Checkout') {
-            steps {
-                git url: 'https://github.com/por314ug/app-java-1.git', branch: 'main'
-            }
-        }
-
-        stage('Compile') {
-            steps {
-                // Tworzenie katalogu dla skompilowanych klas
-                bat 'if not exist build\\classes mkdir build\\classes'
-                // Kompilacja Main.java
-                bat '"%JAVA_HOME%\\bin\\javac" -d build\\classes Main.java'
-            }
-        }
-
-        stage('Prepare Manifest') {
-            steps {
-                // Umieszcza plik manifestu bezpośrednio w katalogu build\classes
-                bat 'echo Main-Class: Main > build\\classes\\MANIFEST.MF'
-            }
-        }
-
-        stage('Package') {
-            steps {
-                // Pakowanie skompilowanych klas do pliku JAR z plikiem manifestu
-                bat 'if not exist build\\jar mkdir build\\jar'
-                // Używa bezpośredniej ścieżki do pliku manifestu znajdującego się w build\classes
-                bat 'cd build\\classes && "%JAVA_HOME%\\bin\\jar" cvmf MANIFEST.MF ..\\jar\\MyApplication.jar *'
-            }
-        }
-
-        stage('Run') {
-            steps {
-                // Uruchamianie aplikacji z pliku JAR
-                bat '"%JAVA_HOME%\\bin\\java" -jar build\\jar\\MyApplication.jar'
-            }
+        for (int i = 1; i <= 15; i++) {
+            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
+            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
+            System.out.println("i = " + i);
         }
     }
 }
